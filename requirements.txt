@@ -1,0 +1,10 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+pydantic>=2.10,<3
+pydantic-settings>=2.7,<3
+httpx>=0.28,<1
+openai>=2,<3
+beautifulsoup4>=4.13,<5
+email-validator>=2.2,<3
+phonenumbers>=9,<10
+
