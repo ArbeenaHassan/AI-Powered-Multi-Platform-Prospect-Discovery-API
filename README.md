@@ -4,6 +4,10 @@ A Python 3.12 / FastAPI service that turns a natural-language query such as
 *"Football lovers in Washington DC in USA"* into a structured list of real,
 publicly indexed prospects, with their social profiles and published contact details.
 
+**Live API:** <https://prospect-discovery.onrender.com/docs> (Swagger UI; authorize
+with the `X-API-Key` shared privately with evaluators. The free instance may take
+about a minute to wake up on the first request.)
+
 ```http
 POST http://localhost:4000/prospect-discovery
 Content-Type: application/json
@@ -543,6 +547,11 @@ modes for smoke checks.
 ---
 
 ## 11. Deployment
+
+**Deployed at:** <https://prospect-discovery.onrender.com>
+(endpoint `POST /prospect-discovery`, docs at `/docs`, health at `/health`).
+A live `POST /prospect-discovery` request for "Football lovers in Washington DC in USA"
+returned HTTP 200 with a real, evidence-validated LinkedIn prospect.
 
 [render.yaml](render.yaml) deploys the service on Render's native Python runtime:
 
