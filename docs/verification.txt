@@ -4,7 +4,7 @@ Runtime: Windows, isolated Python 3.12.10 virtual environment
 Providers: Gemini 3.5 Flash-Lite (fallback Gemini 3.6 Flash) + Tavily basic search
 
 QUALITY GATES (all passing on the final build)
-- 226 automated tests, ~96% statement and branch coverage; no network access in tests.
+- 230 automated tests, ~96% statement and branch coverage; no network access in tests.
 - Ruff lint and format; mypy --strict (34 source files); Bandit.
 - pip check; pip-audit on runtime and development locks: no known vulnerabilities.
 - Hash-pinned locks install with --require-hashes.
@@ -55,6 +55,18 @@ Live testing of that hardening:
 Edge-case testing:
 - Verbatim checks rejected names/contacts whose accents were encoded differently
   (decomposed vs composed Unicode) in the source than in the model's quote.
+Additional live queries (4 new data types, after deployment):
+- Yoga instructors in Bangalore (8: LinkedIn, Instagram, YouTube), Tech YouTubers in
+  Toronto (5: LinkedIn, X, YouTube), Real estate agents in Miami (7, one merged across
+  YouTube, LinkedIn and Facebook; one across own website and LinkedIn), Coffee shops in
+  Melbourne (0). All HTTP 200, no warnings, 11.6-27.7 s.
+- Coffee 0 was LLM variance: the same 51 sources re-run directly gave 15 claims and
+  5 validated cafes/roasters. Flash-Lite occasionally returns an empty claim list.
+- A LinkedIn display name "Shravani ." was returned with its stray dot. Fixed:
+  punctuation-only name parts are dropped (initials like "S.N." are kept).
+- URL-only snippets printed a spurious BeautifulSoup MarkupResemblesLocatorWarning
+  to the server log. Fixed: that warning is suppressed for snippet parsing only.
+- Re-check (yoga): HTTP 200, 6 prospects, name shown as "Shravani", clean log.
 
 LIVE RESULTS (cold runs through the authenticated endpoint)
 Run A: evidence/20261129T073825378163Z   Run B: evidence/20261129T082031407813Z

@@ -514,7 +514,7 @@ Sources: [Gemini 3.5 Flash-Lite](https://aistudio.google.com/docs/models/gemini-
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements-dev.lock
-.\.venv\Scripts\python.exe -m pytest --cov=app        # 226 tests, ~96% coverage
+.\.venv\Scripts\python.exe -m pytest --cov=app        # 230 tests, ~96% coverage
 .\.venv\Scripts\python.exe -m ruff check app tests scripts
 .\.venv\Scripts\python.exe -m ruff format --check app tests scripts
 .\.venv\Scripts\python.exe -m mypy app scripts        # strict
