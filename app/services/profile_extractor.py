@@ -10,7 +10,7 @@ from app.schemas import (
     ValidatedProfile,
 )
 from app.services.relevance_service import is_relevant
-from app.utils.normalizers import contains, name_in_host, normalized, quoted
+from app.utils.normalizers import contains, display_name, name_in_host, normalized, quoted
 from app.utils.validators import (
     public_email,
     public_phone,
@@ -70,6 +70,9 @@ def validate_profile(
         return None
     if not is_relevant(claim, source, intent):
         return None
+    shown_name = display_name(name)
+    if not shown_name:
+        return None
     links = [SocialLink(platform=platform, link=source.url)]
     own_site = (
         claim.target_type == "business"
@@ -94,7 +97,7 @@ def validate_profile(
         ):
             identity_links.append(url)
     return ValidatedProfile(
-        prospect=Prospect(name=name, location=claim.location, social_link=links),
+        prospect=Prospect(name=shown_name, location=claim.location, social_link=links),
         source=source,
         score=3 + int(bool(claim.location)) + int(len(links) > 1),
         identity_links=identity_links,

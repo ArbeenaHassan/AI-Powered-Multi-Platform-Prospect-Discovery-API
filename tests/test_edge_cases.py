@@ -1,6 +1,7 @@
 """Edge cases for API contracts, abuse limits, identity rules and provider failures."""
 
 import asyncio
+import warnings
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -33,7 +34,7 @@ from app.services.llm_service import LLMService
 from app.services.profile_extractor import validate_profile
 from app.services.prospect_service import ProspectService
 from app.services.query_service import QueryService
-from app.services.search_service import SearchService
+from app.services.search_service import SearchService, plain_text
 from app.utils.validators import public_phone, safe_url
 from tests.conftest import completion
 from tests.test_evidence_and_identity import source
@@ -269,6 +270,28 @@ def test_accented_names_match_across_unicode_forms(claim: ProfileClaim, intent: 
     text = f"{decomposed} is a startup founder in London."
     profile = validate_profile(claim, source(text), intent)
     assert profile is not None and profile.prospect.name == composed
+
+
+@pytest.mark.parametrize(
+    ("indexed", "shown"),
+    [
+        ("Alex Example .", "Alex Example"),
+        ("Alex - Example", "Alex Example"),
+        ("A.J. Example", "A.J. Example"),
+    ],
+)
+def test_punctuation_only_name_parts_are_dropped(
+    claim: ProfileClaim, intent: Intent, indexed: str, shown: str
+) -> None:
+    claim.name = claim.name_quote = indexed
+    profile = validate_profile(claim, source(f"{indexed} is a startup founder in London."), intent)
+    assert profile is not None and profile.prospect.name == shown
+
+
+def test_url_like_snippets_parse_without_warnings() -> None:
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert plain_text("https://example.com/team") == "https://example.com/team"
 
 
 def test_international_domains_and_malformed_contacts() -> None:

@@ -22,6 +22,11 @@ def quoted(quote: str, text: str) -> bool:
     return bool(snippet) and snippet in normalized(text)
 
 
+def display_name(name: str) -> str:
+    """Drop punctuation-only parts ("Shravani ." -> "Shravani"); keep initials like "S.N."."""
+    return " ".join(part for part in name.split() if any(char.isalnum() for char in part))
+
+
 def word_forms(word: str) -> set[str]:
     """A word plus its candidate singular forms (games->game, cities->city, coaches->coach)."""
     forms = {word}

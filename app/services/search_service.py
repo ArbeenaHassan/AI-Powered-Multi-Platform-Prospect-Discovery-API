@@ -1,10 +1,11 @@
 import asyncio
 import logging
 import time
+import warnings
 from typing import Literal
 
 import httpx
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, MarkupResemblesLocatorWarning
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.config import Settings
@@ -47,7 +48,10 @@ class TavilyResponse(BaseModel):
 
 
 def plain_text(value: str) -> str:
-    return " ".join(BeautifulSoup(value, "html.parser").get_text(" ", strip=True).split())
+    # Snippets that are just a URL are valid text, not a mistaken file/URL argument.
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
+        return " ".join(BeautifulSoup(value, "html.parser").get_text(" ", strip=True).split())
 
 
 class SearchService:
