@@ -1,0 +1,28 @@
+﻿2026-11-29 15:42:52,229 INFO uvicorn.error Started server process [9424]
+2026-11-29 15:42:52,229 INFO uvicorn.error Waiting for application startup.
+2026-11-29 15:42:53,024 INFO uvicorn.error Application startup complete.
+2026-11-29 15:42:53,024 INFO uvicorn.error Uvicorn running on http://127.0.0.1:4000 (Press CTRL+C to quit)
+2026-11-29 15:43:16,299 WARNING app.main discovery_error code=unauthorized request_id=d72e9e17954440628cc47ccccf807ecf
+2026-11-29 15:43:20,794 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=1.55 input_tokens=447 output_tokens=207
+2026-11-29 15:43:32,495 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=3.98 input_tokens=9766 output_tokens=342
+2026-11-29 15:43:32,495 INFO app.services.prospect_service evidence_claims_rejected count=1
+2026-11-29 15:43:39,010 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=4.41 input_tokens=2374 output_tokens=679
+2026-11-29 15:43:39,010 INFO app.services.enrichment_service enrichment anchors=1 sources=8 attached=0
+2026-11-29 15:43:45,483 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=6.45 input_tokens=448 output_tokens=209
+2026-11-29 15:43:59,712 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=5.98 input_tokens=19186 output_tokens=1485
+2026-11-29 15:43:59,712 INFO app.services.prospect_service evidence_claims_rejected count=5
+2026-11-29 15:44:10,863 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=7.86 input_tokens=6199 output_tokens=5
+2026-11-29 15:44:10,863 INFO app.services.enrichment_service enrichment anchors=3 sources=18 attached=0
+2026-11-29 15:44:13,235 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=2.36 input_tokens=445 output_tokens=206
+2026-11-29 15:44:25,726 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=3.33 input_tokens=14177 output_tokens=1107
+2026-11-29 15:44:25,733 INFO app.services.prospect_service evidence_claims_rejected count=1
+2026-11-29 15:44:35,927 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=4.61 input_tokens=11083 output_tokens=371
+2026-11-29 15:44:35,927 INFO app.services.enrichment_service enrichment anchors=5 sources=33 attached=1
+2026-11-29 15:44:40,792 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=4.86 input_tokens=445 output_tokens=193
+2026-11-29 15:44:54,092 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=3.02 input_tokens=11048 output_tokens=535
+2026-11-29 15:44:54,093 INFO app.services.prospect_service evidence_claims_rejected count=3
+2026-11-29 15:44:58,182 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=1.95 input_tokens=2257 output_tokens=459
+2026-11-29 15:44:58,182 INFO app.services.enrichment_service enrichment anchors=1 sources=5 attached=0
+2026-11-29 15:45:01,481 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=3.28 input_tokens=445 output_tokens=214
+2026-11-29 15:45:16,244 INFO app.services.gemini_service llm_completion model=gemini-3.5-flash-lite seconds=5.23 input_tokens=12810 output_tokens=357
+2026-11-29 15:45:16,244 INFO app.services.prospect_service evidence_claims_rejected count=1

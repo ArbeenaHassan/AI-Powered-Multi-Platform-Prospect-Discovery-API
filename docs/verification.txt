@@ -1,0 +1,100 @@
+﻿VERIFICATION RECORD
+Date: 2026-11-29
+Runtime: Windows, isolated Python 3.12.10 virtual environment
+Providers: Gemini 3.5 Flash-Lite (fallback Gemini 3.6 Flash) + Tavily basic search
+
+QUALITY GATES (all passing on the final build)
+- 226 automated tests, ~96% statement and branch coverage; no network access in tests.
+- Ruff lint and format; mypy --strict (34 source files); Bandit.
+- pip check; pip-audit on runtime and development locks: no known vulnerabilities.
+- Hash-pinned locks install with --require-hashes.
+- render.yaml validates against https://render.com/schema/render.yaml.json.
+- The deployment start command (uvicorn, production mode, placeholder keys) passes
+  scripts.smoke_api --require-auth locally; CI runs the same check.
+- Swagger UI renders the endpoint, example query and all documented error codes
+  (docs/screenshots/swagger.png).
+
+DEFECTS FOUND AND FIXED (each with a regression test that failed before the fix)
+Code review / probes:
+- Person and business merged on shared name and contact.
+- X/Twitter and mobile/desktop Facebook aliases produced duplicate prospects.
+- Contradictory country evidence accepted ("London, Canada" for London, UK).
+- Client disconnect did not cancel discovery.
+- Cache hits waited behind unrelated in-flight discovery.
+- Brave HTTP-200 error envelope treated as an empty successful search.
+Live runs:
+- Regional LinkedIn hosts (uk./ae./in.linkedin.com) rejected.
+- Non-profile URLs consumed the candidate budget.
+- Interest omitted from search phrases; redundant site: operators for Tavily.
+- Over-literal evidence matching; abbreviated names ("Adam B.") returned.
+- City/state homonyms ("Cazenovia, New York" accepted for New York City).
+- Account labels ("Cricket Fan") returned as person names.
+- Data brokers/directories (RocketReach, TheOrg) and articles accepted as websites.
+- Social URL display parameters (?hl=en) created distinct identities.
+- Business queries misread as owner queries ("Italian restaurants").
+- A third-party listicle accepted as a restaurant's website.
+Live query-understanding check:
+- Gemini returned audience "Lovers" for "Football lovers..."; prompt clarified, and all
+  five test queries now return the full expected audience (verified with real Gemini).
+Independent final review:
+- "Washington, D.C." rejected by first-comma location matching.
+- Country-only queries rejected in-country cities.
+- Plural handling (games/movies/cafes) broken.
+- Facebook story.php/permalink.php/photo URLs accepted as profiles.
+- Own-website check passable by unrelated hosts (substring / accent splitting).
+- Gemini SPII/IMAGE_SAFETY stops retried on the fallback model.
+Security review hardening (no exploitable vulnerabilities were found):
+- Repeated Content-Type/Content-Encoding headers now rejected (400).
+- Sensitive-trait and minor targeting of people enforced in code.
+Live testing of that hardening:
+- It wrongly blocked "Dental clinics" (5/6 real Gemini intents called the clinic's
+  market "patients") and Gemini refused "Children's dentists". Fixed: business
+  targets are exempt and the prompt allows businesses serving such groups.
+  Verified with real Gemini: clinic queries 4/4 allowed; minors, religion, health
+  and political targeting of people still refused.
+Edge-case testing:
+- Verbatim checks rejected names/contacts whose accents were encoded differently
+  (decomposed vs composed Unicode) in the source than in the model's quote.
+
+LIVE RESULTS (cold runs through the authenticated endpoint)
+Run A: evidence/20261129T073825378163Z   Run B: evidence/20261129T082031407813Z
+Run C: evidence/20261129T090810217290Z   Run D: evidence/20261129T091303300557Z
+Run E (with YouTube Data API): evidence/20261129T095117438718Z
+Run F (final submitted build): evidence/20261129T101316885135Z
+Query                                              A  B  C  D  E  F
+1. Football lovers in Washington DC in USA            1  0  0  1  1  1
+2. Digital marketing agency owners in New York USA    2  3  2  2  3  3
+3. Startup founders in London UK                      6  5  3  3  4  5
+4. Cricket lovers in Ahmedabad India                  3  0  0  2  1  1
+5. Restaurant owners in Dubai UAE                     3  1  3  3  2  1
+Extra: Dental clinics in London UK                    5  1  -  -  -  -
+- All HTTP 200, no platform warnings, 12.3-36.4 s per request.
+- Runs D, E and F: every required query returned real prospects.
+- Run C live hardening: repeated Content-Type -> 400; sensitive query -> 422.
+- Enthusiast queries (football, cricket) are often empty: few indexed public
+  profiles state such interests explicitly, and weak evidence is rejected.
+- Every required query returned real prospects in at least one run.
+- Live multi-platform consolidation and live phone/email contacts observed.
+- WhatsApp: wa.me links and explicitly labelled numbers are tested; no indexed
+  snippet in the live runs published one (incl. targeted clinic and car-rental
+  queries), so WhatsApp has no live example.
+- YouTube: Tavily returns only /watch video pages for topic searches (20/20 in two
+  probes), which are correctly rejected. Added the official YouTube Data API v3
+  (channel search). Live: "Cricket YouTubers in Ahmedabad India" returned a real
+  channel; its own description names Rahul Khubchandani, Ahmedabad, and cricket
+  content (verified against the channel's API record).
+- Extra live business queries: Ahmedabad dental clinic (website, Facebook, 2 phones,
+  2 emails); Dubai car rentals (10 businesses, cross-platform merges, contacts).
+- Run F log: docs/logs/live-run-2026-11-29.log (no personal data).
+- Measured Gemini tokens per request: ~9,000-25,000 input, ~500-3,000 output.
+- Tavily usage after all development and verification: 673 / 1,000 free credits,
+  pay-as-you-go disabled.
+
+LIMITS OF THIS EVIDENCE
+- Results are authorized search-index evidence, not independently verified
+  identity, consent or contact deliverability; no labelled precision benchmark.
+- Results vary between runs (search ranking and LLM proposals).
+- Public deployment and GitHub publication are pending the owner's accounts.
+- Tests and audits reduce risk; they cannot prove the absence of vulnerabilities.
+
+Credentials live only in the Git-ignored .env and were never printed or logged.
